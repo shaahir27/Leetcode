@@ -1,27 +1,34 @@
-// Last updated: 12/6/2026, 10:41:29 PM
-1/**
-2 * Definition for a binary tree node.
-3 * struct TreeNode {
-4 *     int val;
-5 *     TreeNode *left;
-6 *     TreeNode *right;
-7 *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
-8 * };
-9 */
-10class Solution {
-11public:
-12    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-13        if (root == NULL || root == p || root == q) {
-14            return root;
-15        }
-16
-17        TreeNode* left = lowestCommonAncestor(root->left, p, q);
-18        TreeNode* right = lowestCommonAncestor(root->right, p, q);
-19
-20        if (left != NULL && right != NULL) {
-21            return root;
-22        }
-23
-24        return (left != NULL) ? left : right;
-25    }
-26};
+// Last updated: 12/6/2026, 10:41:54 PM
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
+ * };
+ */
+class Solution {
+public:
+
+    TreeNode* a;
+    TreeNode* b;
+
+    TreeNode* lca(TreeNode* root, TreeNode* p, TreeNode* q){
+        if(root == NULL || root == a || root == b) return root;
+
+        TreeNode* left = lca(root->left, p, q);
+        TreeNode* right = lca(root->right, p, q);
+
+        if(left == NULL) return right;
+        else if(right == NULL) return left;
+
+        return root;
+    }
+
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        a = p, b = q;
+
+        return lca(root, p, q);
+    }
+};
