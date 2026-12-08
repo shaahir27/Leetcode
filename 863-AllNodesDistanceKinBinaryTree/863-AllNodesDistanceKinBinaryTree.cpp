@@ -1,4 +1,4 @@
-// Last updated: 12/8/2026, 11:08:33 AM
+// Last updated: 12/8/2026, 11:11:00 AM
 1/**
 2 * Definition for a binary tree node.
 3 * struct TreeNode {
@@ -71,3 +71,51 @@
 70        return result;
 71    }
 72};
+73
+74/*
+75Less Time Complexity
+76
+77class Solution {
+78public:
+79    void fun(TreeNode* root,int k,unordered_map<TreeNode*,TreeNode*> &m,unordered_set<TreeNode*> &visited,vector<int> &ans){
+80        if(root==NULL) return;
+81        if(visited.find(root)!=visited.end()) return;
+82        visited.insert(root);
+83
+84        if(k==0){
+85            ans.push_back(root->val);
+86            return;
+87        }
+88
+89        fun(root->left,k-1,m,visited,ans);
+90        fun(root->right,k-1,m,visited,ans);
+91        fun(m[root],k-1,m,visited,ans);
+92
+93        return;
+94    }
+95    vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
+96       unordered_map<TreeNode*,TreeNode*> m;
+97       unordered_set<TreeNode*> visited;
+98       queue<TreeNode*> q;
+99       q.push(root);
+100       m[root]=NULL;
+101       while(!q.empty()){
+102            TreeNode* n = q.front();
+103            q.pop();
+104            if(n->left!=NULL){
+105                m[n->left]=n;
+106                q.push(n->left);
+107            }
+108            if(n->right!=NULL){
+109                m[n->right]=n;
+110                q.push(n->right);
+111            }
+112       }
+113       
+114       vector<int> ans;
+115       fun(target,k,m,visited,ans);
+116       return ans;
+117
+118    }
+119};
+120*/
